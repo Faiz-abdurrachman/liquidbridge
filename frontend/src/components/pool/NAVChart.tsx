@@ -20,8 +20,8 @@ interface NAVHistoryPoint {
 export function NAVChart({ history }: { history: NAVHistoryPoint[] }) {
   if (history.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-gray-500">
-        Waiting for NAV data...
+      <div className="h-64 flex items-center justify-center text-[#8498A6] text-[13px]">
+        Waiting for NAV data…
       </div>
     );
   }
@@ -37,8 +37,6 @@ export function NAVChart({ history }: { history: NAVHistoryPoint[] }) {
       minute: "2-digit",
     }),
     nav: point.nav,
-    upper: upperBound,
-    lower: lowerBound,
   }));
 
   const minY = Math.min(...history.map((p) => p.nav)) * 0.998;
@@ -48,58 +46,59 @@ export function NAVChart({ history }: { history: NAVHistoryPoint[] }) {
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#EBF0F4" />
           <XAxis
             dataKey="time"
-            stroke="#6B7280"
-            fontSize={11}
+            stroke="#B0C0CB"
+            tick={{ fill: "#8498A6", fontSize: 11 }}
             tickLine={false}
+            axisLine={false}
           />
           <YAxis
             domain={[minY, maxY]}
-            stroke="#6B7280"
-            fontSize={11}
+            stroke="#B0C0CB"
+            tick={{ fill: "#8498A6", fontSize: 11 }}
             tickLine={false}
+            axisLine={false}
             tickFormatter={(v) => `$${v.toFixed(2)}`}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#1F2937",
-              border: "1px solid #374151",
+              backgroundColor: "#ffffff",
+              border: "1px solid #D1DCE4",
               borderRadius: "8px",
               fontSize: 12,
+              boxShadow: "0 4px 12px rgba(10,18,25,0.08)",
             }}
-            formatter={(value) => [`$${Number(value).toFixed(4)}`, ""]}
-            labelStyle={{ color: "#9CA3AF" }}
+            formatter={(value) => [`$${Number(value).toFixed(4)}`, "NAV"]}
+            labelStyle={{ color: "#5E7282" }}
           />
           <ReferenceLine
             y={upperBound}
-            stroke="#EF4444"
-            strokeDasharray="5 5"
-            strokeOpacity={0.5}
+            stroke="#D1DCE4"
+            strokeDasharray="4 4"
             label={{
               value: "Upper",
               position: "right",
-              fill: "#EF4444",
+              fill: "#8498A6",
               fontSize: 10,
             }}
           />
           <ReferenceLine
             y={lowerBound}
-            stroke="#EF4444"
-            strokeDasharray="5 5"
-            strokeOpacity={0.5}
+            stroke="#D1DCE4"
+            strokeDasharray="4 4"
             label={{
               value: "Lower",
               position: "right",
-              fill: "#EF4444",
+              fill: "#8498A6",
               fontSize: 10,
             }}
           />
           <Line
             type="monotone"
             dataKey="nav"
-            stroke="#14B8A6"
+            stroke="#1AB5B0"
             strokeWidth={2}
             dot={false}
             name="NAV Price"

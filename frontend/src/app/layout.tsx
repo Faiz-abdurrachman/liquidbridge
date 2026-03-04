@@ -28,11 +28,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900 min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#F5F8FA] text-[#0A1219] min-h-screen`}
       >
         <Providers>
           <Header />
-          <main className="px-4 py-8">{children}</main>
+          <main className="px-4 py-8 pb-24 md:pb-8">{children}</main>
         </Providers>
       </body>
     </html>

@@ -11,7 +11,14 @@
 }
 
 body {
-  background: var(--background);
+  /* Flat color base; background-image layers above without conflicting */
+  background-color: var(--background);
+  /* Barely-perceptible stage light from above — adds depth, not decoration */
+  background-image: radial-gradient(
+    ellipse 80% 40% at 50% 8%,
+    rgba(26, 181, 176, 0.048) 0%,
+    transparent 62%
+  );
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -19,3 +26,23 @@ body {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #f1f5f9; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* ── Micro-interaction keyframes ───────────────────────────────────────────── */
+
+/* Subtle fade-in used when a live value updates */
+@keyframes value-flash {
+  0%   { opacity: 0.4; transform: translateY(1px); }
+  100% { opacity: 1;   transform: translateY(0);   }
+}
+.animate-value-flash {
+  animation: value-flash 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Red glow pulse for active circuit breaker */
+@keyframes breaker-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(196,39,58,0.25), 0 0 10px rgba(196,39,58,0.10); }
+  50%       { box-shadow: 0 0 0 1px rgba(196,39,58,0.40), 0 0 18px rgba(196,39,58,0.18); }
+}
+.animate-breaker-glow {
+  animation: breaker-glow 2s ease-in-out infinite;
+}

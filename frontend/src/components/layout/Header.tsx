@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { ArrowLeftRight, BarChart2, Droplets, Briefcase } from "lucide-react";
+import { ArrowLeftRight, BarChart2, Droplets, Briefcase, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 
@@ -41,8 +41,8 @@ export function Header() {
         {/* 1px translucent bottom border */}
         <div className="absolute inset-x-0 bottom-0 h-px bg-[#D1DCE4]/70" />
 
-        {/* Content — max 1200px, 3-zone flex */}
-        <div className="relative max-w-[1200px] mx-auto px-6 h-16 flex items-center">
+        {/* Content — max 1280px, 3-zone flex */}
+        <div className="relative max-w-7xl mx-auto px-6 h-[72px] flex items-center">
 
           {/* ── Zone 1: Logo (flex-1, left-anchored) ─────────────────── */}
           <div className="flex-1 flex items-center">
@@ -98,8 +98,16 @@ export function Header() {
             })}
           </nav>
 
-          {/* ── Zone 3: Network + Wallet (flex-1, right-anchored) ────── */}
+          {/* ── Zone 3: Launch App + Wallet (flex-1, right-anchored) ─── */}
           <div className="flex-1 flex items-center justify-end gap-2">
+            {/* Primary CTA */}
+            <Link
+              href="/app/trade"
+              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#1AB5B0] text-white text-[13px] font-semibold tracking-[-0.01em] hover:bg-[#13928D] transition-colors duration-150"
+            >
+              Launch App
+              <ArrowRight size={12} strokeWidth={2.5} />
+            </Link>
             {clientReady ? (
               <ConnectButton.Custom>
                 {({ account, chain, openAccountModal, openChainModal, openConnectModal, mounted }) => {
